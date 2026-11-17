@@ -1,0 +1,377 @@
+/* src/components/Header/Header.css (Versão Definitiva Completa) */
+
+.headerNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  height: 80px; 
+  padding: 0 40px; 
+  box-sizing: border-box;
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+  z-index: 1000;
+  transition: background-color 0.4s ease;
+}
+
+.headerNav.scrolled {
+  background-color: #0b0a0d; 
+}
+
+/* --- DIVISÕES PRINCIPAIS --- */
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 150px; 
+}
+
+.navCenter {
+  display: flex;
+  align-items: center;
+  flex-grow: 1; 
+  justify-content: center;
+  max-width: 500px; 
+  min-width: 200px; 
+  padding: 0 20px; 
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  flex-shrink: 0; 
+  min-width: 150px; 
+}
+
+.logo {
+  height: 40px; 
+  display: block; 
+}
+
+/* --- LINKS DE NAVEGAÇÃO --- */
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: color 0.3s;
+  color: #aaa; 
+  padding: 8px 0; 
+  background: none;
+  border: none;
+  white-space: nowrap; 
+}
+
+.navLink:hover {
+  color: #fff; 
+}
+
+.navLink.active {
+  color: #fff;
+  position: relative;
+}
+
+.navLink.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+}
+
+/* --- ELEMENTOS DE AUTH --- */
+
+.userIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.userIndicator.user {
+  background-color: #333;
+  color: #fff;
+}
+
+.userIndicator.admin {
+  background-color: #E50914;
+  color: #fff;
+}
+
+/* (Estes estilos .adminDashboardLink não são mais usados, mas não há problema em mantê-los) */
+.adminDashboardLink {
+  color: #f0ad4e !important;
+}
+.adminDashboardLink:hover {
+  color: #fff !important;
+}
+.adminDashboardLink.active {
+  color: #fff !important;
+}
+.adminDashboardLink.active::after {
+  background-color: #f0ad4e !important;
+}
+
+.loginButton,
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  padding: 10px 20px; 
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px; 
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.loginButton {
+  background-color: #E50914;
+}
+.loginButton:hover {
+  background-color: #B00710; 
+}
+
+.logoutButton {
+  background-color: #555;
+}
+.logoutButton:hover {
+  background-color: #777;
+}
+
+/* --- ESTILOS DO SINO DE NOTIFICAÇÃO --- */
+
+.notificationBell {
+  position: relative; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  padding: 8px;
+  border-radius: 50%;
+  transition: color 0.3s, background-color 0.3s;
+  
+  /* Reset de botão */
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin: 0;
+}
+
+.notificationBell:hover {
+  color: #fff;
+  background-color: #333;
+}
+
+.notificationBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #E50914; 
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 2px solid #0b0a0d; 
+}
+
+/* --- ESTILOS DO DROPDOWN DE NOTIFICAÇÃO --- */
+
+.notificationContainer {
+  position: relative; 
+  display: flex;
+  align-items: center;
+}
+
+.notificationDropdown {
+  position: absolute;
+  top: 100%; 
+  right: 0; 
+  margin-top: 15px; 
+  
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  width: 280px; 
+  
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 1100; 
+  
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.notificationItem {
+  padding: 1rem;
+  color: #e5e5e5;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-radius: 8px;
+}
+
+.notificationItem:hover {
+  background-color: #333;
+}
+
+.notificationItem.no-pending {
+  color: #888;
+  cursor: default;
+}
+.notificationItem.no-pending:hover {
+  background-color: transparent;
+}
+
+
+/* Animação de Fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- NOVOS ESTILOS PARA O DROPDOWN DE ADMIN --- */
+
+/* 1. O container (âncora) - (A CORREÇÃO DO ALINHAMENTO) */
+.adminDropdownContainer {
+  position: relative; /* <-- Essencial para ancorar o menu */
+  display: flex;
+  align-items: center;
+}
+
+/* 2. O botão (reaproveitando .userIndicator) */
+.userIndicator.admin {
+  border: none;
+  font-family: inherit; 
+  
+  background-color: #E50914;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.userIndicator.admin:hover,
+.userIndicator.admin.active {
+  background-color: #B00710; /* Vermelho mais escuro */
+}
+
+/* 3. O menu dropdown */
+.adminDropdown {
+  position: absolute; /* <-- Essencial para flutuar */
+  top: 100%; 
+  right: 0; 
+  margin-top: 15px; 
+  
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  width: 220px; 
+  
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 1100; 
+  
+  animation: fadeIn 0.2s ease forwards;
+  
+  display: flex;
+  flex-direction: column;
+  padding: 8px; 
+  gap: 4px; 
+}
+
+/* 4. Os links (e botões) dentro do dropdown - (A CORREÇÃO DO BOTÃO BRANCO) */
+.adminDropdownLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #e5e5e5;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+
+  /* Resets para <button> */
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%; 
+  text-align: left; 
+  font-family: inherit; 
+  box-sizing: border-box; /* <-- ADICIONE ESTA LINHA */
+}
+
+.adminDropdownLink:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* Estilo do NavLink ativo dentro do dropdown */
+.adminDropdownLink.active {
+  background-color: #444; 
+  color: #fff;
+}
+
+/* Não queremos o sublinhado '::after' dentro do dropdown */
+.adminDropdownLink.active::after {
+  display: none; 
+}
+
+/* Estilo específico para o botão "Sair" no dropdown */
+.adminDropdownLink.adminDropdownLogout {
+  color: #ffaaaa; /* Um tom de vermelho claro para "Sair" */
+}
+
+.adminDropdownLink.adminDropdownLogout:hover {
+  color: #ffc9c9; 
+  background-color: #333; 
+}
+
+.userIndicator.user {
+  /* Resets para transformar o <div> (ou <button>) em botão */
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  
+  /* Cor de fundo padrão (que já deve ter) */
+  background-color: #333;
+  color: #fff;
+}
+
+/* Estado de hover ou ativo (menu aberto) */
+.userIndicator.user:hover,
+.userIndicator.user.active {
+  background-color: #555; /* Um cinza um pouco mais escuro */
+}

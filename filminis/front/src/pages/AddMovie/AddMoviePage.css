@@ -1,0 +1,138 @@
+:root {
+  --primary-red: #E50914;
+  --light-red: #FF4D4D;
+  --input-bg: #333;
+  --text-light: #f5f5f5;
+  --text-secondary: #aaa;
+}
+
+.addMoviePage {
+  background-color: #0b0a0d; 
+  min-height: calc(100vh - 80px);
+  padding: 120px 40px 40px 40px;
+  color: var(--text-light);
+  box-sizing: border-box;
+}
+
+.addMovieFormContainer {
+  max-width: 1300px; 
+  margin: 0 auto;
+  background-color: #141414;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.addMovieFormContainer h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: var(--primary-red);
+}
+
+.addMovieForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.addMovieForm label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.addMovieForm input[type="text"],
+.addMovieForm input[type="number"],
+.addMovieForm textarea {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  outline: none;
+  font-size: 1rem;
+  background-color: var(--input-bg);
+  color: var(--text-light);
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.addMovieForm input[type="text"]::placeholder,
+.addMovieForm input[type="number"]::placeholder,
+.addMovieForm textarea::placeholder {
+  color: #ADADAD;
+}
+
+.addMovieForm input[type="text"]:focus,
+.addMovieForm input[type="number"]:focus,
+.addMovieForm textarea:focus {
+  border-color: var(--primary-red);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.3);
+}
+
+.addMovieForm textarea {
+  resize: vertical;
+  font-family: Arial, sans-serif;
+}
+
+.submitMovieButton {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: linear-gradient(90deg, var(--primary-red) 0%, var(--light-red) 100%);
+  color: white;
+  box-shadow: 0 4px 10px rgba(229, 9, 20, 0.4);
+  margin-top: 10px;
+}
+
+.submitMovieButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.form-message {
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  background-color: #ff4d4d20;
+  border: 1px solid var(--light-red);
+  color: #ffc2c2;
+}
+
+.success-message {
+  background-color: #4CAF5020;
+  border: 1px solid #4CAF50;
+  color: #c8e6c9;
+}
+
+.submitMovieButton:disabled {
+  background: #555;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.7;
+}
