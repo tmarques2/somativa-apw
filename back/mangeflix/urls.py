@@ -6,7 +6,7 @@ TokenRefreshView,
 )
 from django.http import HttpResponse
 from rest_framework.routers import DefaultRouter
-from filmes.views import GeneroViewSet, FilmeViewSet, FavoritoViewSet
+from filmes.views import GeneroViewSet, FilmeViewSet, FavoritoViewSet, CadastroUsuarioView
 
 def home(request):
     return HttpResponse("Somativa APW")
@@ -20,6 +20,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
     path('', home),
+    path('api/usuarios/cadastrar/',CadastroUsuarioView.as_view(), name = 'cadastrar_usuario'),
     
     # Login - gera Access Token e Refresh Token 
     path('api/token/',
