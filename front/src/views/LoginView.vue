@@ -47,12 +47,14 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import backgroundVideo from '@/assets/videos/background-video.mp4'
 
 import api from '@/services/api'
+import { saveAccessToken } from '@/stores/auth'
 
 const router = useRouter()
+const route = useRoute()
 const username = ref('')
 const senha = ref('')
 const erro = ref('')
@@ -69,10 +71,17 @@ async function entrar() {
             username: username.value,
             password: senha.value,
         })
+        saveAccessToken(resposta.data.access)
         erro.value = ''
-        router.push('/home')
+        const redirect = route.query.redirect
+        const destino = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
+            ? redirect
+            : '/'
+        router.replace(destino)
     } catch (e) {
-        erro.value = 'Usuário ou senha incorretos.'
+        erro.value = e.response?.status === 401
+            ? 'Usuário ou senha incorretos.'
+            : 'Não foi possível conectar à API. Verifique se o servidor está rodando.'
     }
 }
 </script>
