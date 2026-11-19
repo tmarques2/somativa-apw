@@ -1,46 +1,69 @@
 <template>
-    <main class="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black px-5 py-8">
-        <video class="absolute inset-0 h-full w-full object-cover brightness-[.7]" autoplay loop muted playsinline
-            aria-hidden="true">
-            <source :src="backgroundVideo" type="video/mp4" />
-        </video>
+    <main class="relative isolate flex min-h-screen items-center overflow-hidden bg-[#08080b] text-white">
+        <img :src="backgroundImage" alt="" aria-hidden="true"
+            class="absolute inset-0 h-full w-full object-cover opacity-60" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#08080b] via-[#08080b]/80 to-[#08080b]/55"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#08080b]/50 via-transparent to-[#08080b]/20"></div>
+        <div class="absolute -right-32 top-1/4 h-80 w-80 rounded-full bg-red-700/20 blur-[100px]"></div>
 
-        <section
-            class="relative z-10 w-full max-w-[450px] rounded-lg bg-black/85 px-7 py-10 text-white shadow-2xl sm:px-16 sm:py-12">
-            <div class="mb-8 text-center text-3xl font-black tracking-[0.12em]" aria-label="Mangeflix">
-                <span class="text-white">MANGE</span><span class="text-[#e50914]">FLIX</span>
+        <section class="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-10 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+            <div class="hidden lg:block">
+                <div class="mb-10 text-3xl font-black tracking-[0.12em]" aria-label="Mangeflix">
+                    <span class="text-white">MANGE</span><span class="text-[#e50914]">FLIX</span>
+                </div>
+
+                <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-300">
+                    <span class="h-2 w-2 rounded-full bg-[#e50914] shadow-[0_0_12px_#e50914]"></span>
+                    Seu próximo filme está aqui
+                </p>
+                <h1 class="max-w-xl text-5xl font-bold leading-tight xl:text-6xl">
+                    Histórias que ficam com você.
+                </h1>
+                <p class="mt-6 max-w-lg text-lg leading-relaxed text-neutral-300">
+                    Entre na sua conta e continue explorando um catálogo feito para a sua próxima sessão.
+                </p>
             </div>
 
-            <h1 class="mb-7 text-center text-3xl font-semibold">Fazer Login</h1>
-
-            <form class="flex flex-col gap-5" @submit.prevent="entrar">
-                <div class="flex flex-col">
-                    <label for="email" class="mb-2 text-sm text-neutral-300">Usuário</label>
-                    <input id="email" v-model="username"
-                        class="rounded border border-[#555] bg-[#333] px-4 py-3 text-white placeholder:text-neutral-400 focus:border-[#e50914] focus:outline-none focus:ring-2 focus:ring-red-600/30"
-                        type="text" placeholder="Digite seu usuário" autocomplete="username" />
+            <article class="mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#111115]/85 p-7 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-10">
+                <div class="mb-8 text-center lg:hidden">
+                    <div class="text-3xl font-black tracking-[0.12em]" aria-label="Mangeflix">
+                        <span class="text-white">MANGE</span><span class="text-[#e50914]">FLIX</span>
+                    </div>
                 </div>
 
-                <div class="flex flex-col">
-                    <label for="senha" class="mb-2 text-sm text-neutral-300">Senha</label>
-                    <input id="senha" v-model="senha"
-                        class="rounded border border-[#555] bg-[#333] px-4 py-3 text-white placeholder:text-neutral-400 focus:border-[#e50914] focus:outline-none focus:ring-2 focus:ring-red-600/30"
-                        type="password" placeholder="Digite sua senha" autocomplete="current-password" />
-                </div>
+                <p class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#ff555d]">A sua sessão começa agora</p>
+                <h2 class="text-3xl font-bold tracking-tight">Bem-vindo de volta</h2>
+                <p class="mt-2 text-sm text-neutral-400">Entre para descobrir o que assistir hoje.</p>
 
-                <p v-if="erro" class="text-sm text-orange-400" role="alert">{{ erro }}</p>
+                <form class="mt-8 flex flex-col gap-5" @submit.prevent="entrar">
+                    <div class="flex flex-col">
+                        <label for="email" class="mb-2 text-sm font-medium text-neutral-300">Usuário</label>
+                        <input id="email" v-model="username"
+                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15"
+                            type="text" placeholder="Digite seu usuário" autocomplete="username" />
+                    </div>
 
-                <button
-                    class="mt-3 self-center rounded bg-[#e50914] px-10 py-3 font-bold text-white transition-opacity hover:opacity-80"
-                    type="submit">
-                    Entrar
-                </button>
-            </form>
+                    <div class="flex flex-col">
+                        <label for="senha" class="mb-2 text-sm font-medium text-neutral-300">Senha</label>
+                        <input id="senha" v-model="senha"
+                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15"
+                            type="password" placeholder="Digite sua senha" autocomplete="current-password" />
+                    </div>
 
-            <p class="mt-7 text-center text-sm text-neutral-400">
-                Ainda não tem conta?
-                <router-link class="text-red-500 hover:text-red-400" to="/cadastro">Criar uma conta</router-link>
-            </p>
+                    <p v-if="erro" class="text-sm text-orange-400" role="alert">{{ erro }}</p>
+
+                    <button
+                        class="mt-2 w-full rounded-xl bg-gradient-to-r from-[#e50914] to-[#b20710] px-5 py-3.5 font-bold text-white shadow-lg shadow-red-950/40 transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-red-500/30"
+                        type="submit">
+                        Entrar na Mangeflix
+                    </button>
+                </form>
+
+                <p class="mt-7 text-center text-sm text-neutral-400">
+                    Ainda não tem conta?
+                    <router-link class="font-semibold text-red-400 transition hover:text-red-300" to="/cadastro">Criar uma conta</router-link>
+                </p>
+            </article>
         </section>
     </main>
 </template>
@@ -48,7 +71,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import backgroundVideo from '@/assets/videos/background-video.mp4'
+import backgroundImage from '@/assets/images/fundo-login.png'
 
 import api from '@/services/api'
 import { saveAccessToken } from '@/stores/auth'
