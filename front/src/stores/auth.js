@@ -1,9 +1,11 @@
 const ACCESS_TOKEN_KEY = 'access_token'
 
+//função pra pegar o token de acesso do localStorage
 export function getAccessToken() {
   return localStorage.getItem(ACCESS_TOKEN_KEY)
 }
 
+// função pra salvar o token de acesso no localStorage (login)
 export function saveAccessToken(token) {
   if (typeof token !== 'string' || !token) {
     throw new Error('A resposta de autenticação não contém um token de acesso.')
@@ -12,10 +14,12 @@ export function saveAccessToken(token) {
   localStorage.setItem(ACCESS_TOKEN_KEY, token)
 }
 
+// função pra limpar o token de acesso do localStorage (logout)
 export function clearAccessToken() {
   localStorage.removeItem(ACCESS_TOKEN_KEY)
 }
 
+// função pra verificar se o usuário está autenticado
 export function isAuthenticated() {
   const token = getAccessToken()
   if (!token) return false

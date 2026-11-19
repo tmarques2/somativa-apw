@@ -55,7 +55,7 @@
                     <button
                         class="mt-2 w-full rounded-xl bg-gradient-to-r from-[#e50914] to-[#b20710] px-5 py-3.5 font-bold text-white shadow-lg shadow-red-950/40 transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-red-500/30"
                         type="submit">
-                        Entrar na Mangeflix
+                        Entrar
                     </button>
                 </form>
 
