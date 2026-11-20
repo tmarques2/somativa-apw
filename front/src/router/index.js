@@ -22,6 +22,11 @@ const routes = [
     component: () => import('@/views/LoginView.vue'),
   },
   {
+    path: '/cadastro',
+    name: 'Cadastro',
+    component: () => import('@/views/CadastroView.vue'),
+  },
+  {
     path: '/catalogo',
     name: 'catalogo',
     component: () => import('@/views/CatalogoView.vue'),
