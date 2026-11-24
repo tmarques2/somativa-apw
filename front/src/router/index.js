@@ -6,15 +6,35 @@ import { isAuthenticated } from '@/stores/auth'
 const routes = [
   {
     path: '/',
-    name: 'Home',
-    component: () => import('@/views/HomeView.vue'),
+    component: () => import('@/components/MainLayout.vue'),
     meta: { requiresAuth: true },
-  },
-  {
-    path: '/about',
-    name: 'About',
-    component: () => import('@/views/AboutView.vue'),
-    meta: { requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'Home',
+        component: () => import('@/views/HomeView.vue'),
+      },
+      {
+        path: 'about',
+        name: 'About',
+        component: () => import('@/views/AboutView.vue'),
+      },
+      {
+        path: 'catalogo',
+        name: 'catalogo',
+        component: () => import('@/views/CatalogoView.vue'),
+      },
+      {
+        path: 'favoritos',
+        name: 'favoritos',
+        component: () => import('@/views/FavoriteView.vue'),
+      },
+      {
+        path: 'detalhes',
+        name: 'detalhes',
+        component: () => import('@/views/MovieDetailsView.vue'),
+      },
+    ],
   },
   {
     path: '/login',
@@ -26,24 +46,6 @@ const routes = [
     name: 'Cadastro',
     component: () => import('@/views/CadastroView.vue'),
   },
-  {
-    path: '/catalogo',
-    name: 'catalogo',
-    component: () => import('@/views/CatalogoView.vue'),
-    meta: { requiresAuth: true },
-  },
-  {
-    path: '/favoritos',
-    name: 'favoritos',
-    component: () => import('@/views/FavoriteView.vue'),
-    meta: { requiresAuth: true },
-  },
-  {
-    path: '/detalhes',
-    name: 'detalhes',
-    component: () => import('@/views/MovieDetailsView.vue'),
-    meta: { requiresAuth: true },
-  }
 ]
 
 const router = createRouter ({
