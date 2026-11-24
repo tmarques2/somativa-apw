@@ -17,7 +17,7 @@ defineProps({
       {{ title }}
     </h2>
 
-    <div class="flex gap-20 overflow-x-auto overflow-y-hidden pb-5">
+    <div class="flex gap-20 overflow-x-auto overflow-y-hidden pb-5 2xl:justify-center">
       <RouterLink
         v-for="movie in movies"
         :key="movie.id"
