@@ -32,14 +32,14 @@ function goToNext() {
           '-translate-x-[135px]': activeIndex === 2,
         }"
       >
-        <button
+        <RouterLink
           v-for="(movie, index) in movies"
           :key="movie.id"
-          class="border-0 bg-transparent p-0"
-          type="button"
-          :aria-label="`Selecionar ${movie.title}`"
-          :aria-pressed="activeIndex === index"
-          @click="emit('select', index)"
+          :to="{ name: 'detalhes', query: { id: movie.id } }"
+          class="block border-0 bg-transparent p-0"
+          :aria-label="`Ver detalhes de ${movie.title}`"
+          :aria-current="activeIndex === index ? 'true' : undefined"
+          :title="`Ver detalhes de ${movie.title}`"
         >
           <img
             :src="movie.posterUrl"
@@ -49,7 +49,7 @@ function goToNext() {
               ? 'scale-[1.15] opacity-100 brightness-100'
               : 'scale-[0.9] hover:scale-100 hover:brightness-80'"
           />
-        </button>
+        </RouterLink>
       </div>
     </div>
 

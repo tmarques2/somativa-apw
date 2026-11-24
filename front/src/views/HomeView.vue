@@ -11,6 +11,7 @@ const featuredMovies = ref([])
 const activeIndex = ref(0)
 const isLoading = ref(true)
 let loadingTimer
+let autoplayTimer
 
 function selectMovie(index) {
   activeIndex.value = index
@@ -21,11 +22,15 @@ onMounted(() => {
     heroMovies.value = movieData
     featuredMovies.value = featuredData
     isLoading.value = false
+    autoplayTimer = window.setInterval(() => {
+      activeIndex.value = (activeIndex.value + 1) % heroMovies.value.length
+    }, 5000)
   }, 500)
 })
 
 onUnmounted(() => {
   window.clearTimeout(loadingTimer)
+  window.clearInterval(autoplayTimer)
 })
 </script>
 
