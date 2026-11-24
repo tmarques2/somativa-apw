@@ -1,12 +1,5 @@
 <template>
-  <div class="App">
+  <div class="min-h-screen w-full">
     <RouterView />
   </div>
 </template>
-
-<style>
-.App {
-  width: 100%;
-  height: 100vh;
-}
-</style>
