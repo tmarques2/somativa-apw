@@ -3,11 +3,12 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Searchbar from '@/components/Searchbar.vue'
 import logoImage from '@/assets/images/logo.png'
-import { clearAccessToken, isAuthenticated } from '@/stores/auth'
+import { clearAccessToken, getUsername, isAuthenticated } from '@/stores/auth'
 
 const router = useRouter()
 const isScrolled = ref(false)
 const authenticated = ref(isAuthenticated())
+const username = ref(getUsername() || '')
 
 function updateScrollState() {
   isScrolled.value = window.scrollY > 10
@@ -16,6 +17,7 @@ function updateScrollState() {
 function logout() {
   clearAccessToken()
   authenticated.value = false
+  username.value = ''
   router.replace({ name: 'Login' })
 }
 
@@ -78,6 +80,23 @@ onUnmounted(() => {
           <span class="max-sm:hidden">Catálogo</span>
         </span>
       </RouterLink>
+
+      <div
+        v-if="authenticated && username"
+        class="flex max-w-[120px] min-w-0 items-center gap-2 rounded-full border border-white/10 bg-black/35 py-1 pl-1 pr-2.5 shadow-sm backdrop-blur-md transition hover:border-white/20 hover:bg-white/10 sm:max-w-[190px] sm:gap-2.5 sm:pr-3"
+        :title="`Conectado como ${username}`"
+        :aria-label="`Conta conectada: ${username}`"
+      >
+        <span class="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f43f5e] to-[#991b1b] text-sm font-bold text-white shadow-inner">
+          {{ username.slice(0, 1).toLocaleUpperCase() }}
+          <span class="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-[#151515] bg-emerald-400" />
+        </span>
+        <span class="flex min-w-0 flex-col leading-tight">
+          <span class="max-w-[52px] truncate text-xs font-semibold text-white sm:max-w-[120px] sm:text-sm">
+            {{ username }}
+          </span>
+        </span>
+      </div>
 
       <button
         v-if="authenticated"

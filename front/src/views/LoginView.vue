@@ -94,7 +94,7 @@ async function entrar() {
             username: username.value,
             password: senha.value,
         })
-        saveAccessToken(resposta.data.access)
+        saveAccessToken(resposta.data.access, username.value)
         erro.value = ''
         const redirect = route.query.redirect
         const destino = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')

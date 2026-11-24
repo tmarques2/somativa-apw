@@ -1,22 +1,32 @@
 const ACCESS_TOKEN_KEY = 'access_token'
+const USERNAME_KEY = 'authenticated_username'
 
 //função pra pegar o token de acesso do localStorage
 export function getAccessToken() {
   return localStorage.getItem(ACCESS_TOKEN_KEY)
 }
 
+export function getUsername() {
+  return localStorage.getItem(USERNAME_KEY)
+}
+
 // função pra salvar o token de acesso no localStorage (login)
-export function saveAccessToken(token) {
+export function saveAccessToken(token, username) {
   if (typeof token !== 'string' || !token) {
     throw new Error('A resposta de autenticação não contém um token de acesso.')
   }
+  if (typeof username !== 'string' || !username.trim()) {
+    throw new Error('O nome de usuário da conta autenticada não foi informado.')
+  }
 
   localStorage.setItem(ACCESS_TOKEN_KEY, token)
+  localStorage.setItem(USERNAME_KEY, username.trim())
 }
 
 // função pra limpar o token de acesso do localStorage (logout)
 export function clearAccessToken() {
   localStorage.removeItem(ACCESS_TOKEN_KEY)
+  localStorage.removeItem(USERNAME_KEY)
 }
 
 // função pra verificar se o usuário está autenticado
