@@ -8,8 +8,8 @@
 
         <section class="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-10 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <div class="hidden lg:block">
-                <div class="mb-10 text-3xl font-black tracking-[0.12em]" aria-label="Mangeflix">
-                    <span class="text-white">MANGE</span><span class="text-[#e50914]">FLIX</span>
+                <div class="mb-10 text-3xl font-black tracking-[0.12em]" aria-label="THAIFLIX">
+                    <span class="text-white">THAI</span><span class="text-[#e50914]">FLIX</span>
                 </div>
 
                 <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-300">
@@ -26,8 +26,8 @@
 
             <article class="mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#111115]/85 p-7 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-10">
                 <div class="mb-8 text-center lg:hidden">
-                    <div class="text-3xl font-black tracking-[0.12em]" aria-label="Mangeflix">
-                        <span class="text-white">MANGE</span><span class="text-[#e50914]">FLIX</span>
+                    <div class="text-3xl font-black tracking-[0.12em]" aria-label="THAIFLIX">
+                        <span class="text-white">THAI</span><span class="text-[#e50914]">FLIX</span>
                     </div>
                 </div>
 

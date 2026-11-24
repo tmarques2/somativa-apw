@@ -12,9 +12,6 @@ import logoImage from '@/assets/images/logo.png'
             <RouterLink class="text-sm text-[#aaa] transition hover:text-white hover:underline" :to="{ name: 'Home' }">
               Início
             </RouterLink>
-            <RouterLink class="text-sm text-[#aaa] transition hover:text-white hover:underline" :to="{ name: 'About' }">
-              Sobre Nós
-            </RouterLink>
             <RouterLink class="text-sm text-[#aaa] transition hover:text-white hover:underline" :to="{ name: 'catalogo' }">
               Catálogo
             </RouterLink>
@@ -48,7 +45,7 @@ import logoImage from '@/assets/images/logo.png'
         <RouterLink :to="{ name: 'Home' }" aria-label="Voltar ao início" class="shrink-0">
           <img
             :src="logoImage"
-            alt="Mangeflix"
+            alt="THAIFLIX"
             class="h-[50px] w-auto object-contain transition-opacity hover:opacity-80"
           />
         </RouterLink>

@@ -36,8 +36,8 @@ onUnmounted(() => {
     aria-label="Navegação principal"
   >
     <div class="flex min-w-0 shrink-0 items-center md:min-w-[150px]">
-      <RouterLink :to="{ name: 'Home' }" aria-label="Mangeflix - início">
-        <img :src="logoImage" alt="Mangeflix" class="block h-10 w-auto" />
+      <RouterLink :to="{ name: 'Home' }" aria-label="THAIFLIX - início">
+        <img :src="logoImage" alt="THAIFLIX" class="block h-10 w-auto" />
       </RouterLink>
     </div>
 

@@ -50,8 +50,8 @@
             </article>
 
             <div>
-                <div class="mb-10 text-3xl font-black tracking-[0.12em]" aria-label="Mangeflix">
-                    <span class="text-white">MANGE</span><span class="text-[#e50914]">FLIX</span>
+                <div class="mb-10 text-3xl font-black tracking-[0.12em]" aria-label="THAIFLIX">
+                    <span class="text-white">THAI</span><span class="text-[#e50914]">FLIX</span>
                 </div>
 
                 <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-300">
