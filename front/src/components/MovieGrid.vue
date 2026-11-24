@@ -1,4 +1,6 @@
 <script setup>
+import { resolveMovieImage } from '@/utils/movieImage'
+
 defineProps({
   movies: {
     type: Array,
@@ -19,7 +21,7 @@ defineProps({
         class="flex h-full flex-col text-inherit no-underline"
       >
         <img
-          :src="movie.imagem || movie.poster"
+          :src="resolveMovieImage(movie.imagem || movie.poster)"
           :alt="movie.titulo || movie.title"
           class="h-[380px] w-full border-b-[3px] border-[#ff0000] object-cover"
         />
