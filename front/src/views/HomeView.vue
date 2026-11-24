@@ -1,18 +1,53 @@
+<script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
+import HeroContent from '@/components/HeroContent.vue'
+import LoadingScreen from '@/components/LoadingScreen.vue'
+import MovieBackground from '@/components/MovieBackground.vue'
+import MovieRow from '@/components/MovieRow.vue'
+import { featuredData, movieData } from '@/data/movieData'
+
+const heroMovies = ref([])
+const featuredMovies = ref([])
+const activeIndex = ref(0)
+const isLoading = ref(true)
+let loadingTimer
+
+function selectMovie(index) {
+  activeIndex.value = index
+}
+
+onMounted(() => {
+  loadingTimer = window.setTimeout(() => {
+    heroMovies.value = movieData
+    featuredMovies.value = featuredData
+    isLoading.value = false
+  }, 500)
+})
+
+onUnmounted(() => {
+  window.clearTimeout(loadingTimer)
+})
+</script>
+
 <template>
-  <main>
-    <h1>Mangeflix</h1>
-    <button @click="sair">Sair</button>
+  <main class="min-h-screen bg-[#0b0a0d] text-white">
+    <LoadingScreen v-if="isLoading" />
+
+    <template v-else>
+      <section class="relative h-screen w-full overflow-hidden">
+        <MovieBackground
+          :movies="heroMovies"
+          :active-index="activeIndex"
+        />
+
+        <HeroContent
+          :movies="heroMovies"
+          :active-index="activeIndex"
+          @select="selectMovie"
+        />
+      </section>
+
+      <MovieRow title="Destaques" :movies="featuredMovies" />
+    </template>
   </main>
 </template>
-
-<script setup>
-import { useRouter } from 'vue-router'
-import { clearAccessToken } from '@/stores/auth'
-
-const router = useRouter()
-
-function sair() {
-  clearAccessToken()
-  router.replace({ name: 'Login' })
-}
-</script>
