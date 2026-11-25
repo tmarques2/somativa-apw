@@ -81,6 +81,21 @@ onUnmounted(() => {
         </span>
       </RouterLink>
 
+      <RouterLink
+        v-slot="{ isExactActive }"
+        :to="{ name: 'favoritos' }"
+      >
+        <span
+          class="relative flex items-center gap-2 whitespace-nowrap py-2 text-sm font-semibold transition-colors md:text-base"
+          :class="isExactActive ? 'text-white after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:bg-white' : 'text-[#aaa] hover:text-white'"
+        >
+          <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <span class="max-sm:hidden">Favoritos</span>
+        </span>
+      </RouterLink>
+
       <div
         v-if="authenticated && username"
         class="flex max-w-[120px] min-w-0 items-center gap-2 rounded-full border border-white/10 bg-black/35 py-1 pl-1 pr-2.5 shadow-sm backdrop-blur-md transition hover:border-white/20 hover:bg-white/10 sm:max-w-[190px] sm:gap-2.5 sm:pr-3"

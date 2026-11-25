@@ -1,4 +1,5 @@
 <script setup>
+import FavoriteButton from '@/components/FavoriteButton.vue'
 import { resolveMovieImage } from '@/utils/movieImage'
 
 defineProps({
@@ -14,8 +15,13 @@ defineProps({
     <article
       v-for="movie in movies"
       :key="movie.id ?? movie.id_filme"
-      class="flex flex-col overflow-hidden rounded-lg bg-[#2c2c2c] transition duration-300 hover:scale-105 hover:shadow-[0_8px_25px_rgba(255,0,0,0.3)]"
+      class="relative flex flex-col overflow-hidden rounded-lg bg-[#2c2c2c] transition duration-300 hover:scale-105 hover:shadow-[0_8px_25px_rgba(255,0,0,0.3)]"
     >
+      <FavoriteButton
+        class="absolute right-3 top-3 z-10"
+        :movie-id="movie.id ?? movie.id_filme"
+        :movie-title="movie.titulo || movie.title"
+      />
       <RouterLink
         :to="{ name: 'detalhes', query: { id: movie.id ?? movie.id_filme } }"
         class="flex h-full flex-col text-inherit no-underline"
