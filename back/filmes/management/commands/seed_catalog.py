@@ -61,6 +61,34 @@ MOVIES = [
         "imagem": "crepusculo-poster.jpg",
         "generos": ["Drama", "Fantasia", "Romance"],
     },
+    {
+        "titulo": "A Origem",
+        "sinopse": "Um especialista em invadir sonhos recebe a missão de implantar uma ideia na mente de um alvo, enfrentando camadas de realidade e lembranças.",
+        "ano_lancamento": 2010,
+        "imagem": "poster_origem.svg",
+        "generos": ["Ação", "Ficção científica", "Suspense"],
+    },
+    {
+        "titulo": "O Poderoso Chefão",
+        "sinopse": "O patriarca de uma família mafiosa transfere gradualmente o comando de seus negócios para o filho mais novo, que tenta manter a família unida.",
+        "ano_lancamento": 1972,
+        "imagem": "poster_chefao.jpg",
+        "generos": ["Crime", "Drama"],
+    },
+    {
+        "titulo": "Clube da Luta",
+        "sinopse": "Um funcionário insatisfeito conhece um homem carismático e, juntos, criam um clube secreto que toma proporções inesperadas.",
+        "ano_lancamento": 1999,
+        "imagem": "poster_clube_luta.jpg",
+        "generos": ["Drama", "Suspense"],
+    },
+    {
+        "titulo": "Forrest Gump: O Contador de Histórias",
+        "sinopse": "Com uma visão singular do mundo, Forrest atravessa décadas de mudanças nos Estados Unidos enquanto acompanha sua própria jornada.",
+        "ano_lancamento": 1994,
+        "imagem": "ForrestGumpPoster.jpg",
+        "generos": ["Drama", "Romance"],
+    },
 ]
 
 
@@ -69,6 +97,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        Filme.objects.filter(titulo="Batman Begins").update(titulo="O Poderoso Chefão")
         created_count = 0
 
         for movie_data in MOVIES:

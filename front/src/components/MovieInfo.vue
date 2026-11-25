@@ -22,15 +22,15 @@ function showDetails() {
 
 <template>
   <div class="w-full max-w-[850px] text-white">
-    <span class="mb-[-15px] block text-[4rem] font-light tracking-[-2px] text-white/40 max-md:text-5xl">
+    <span class="mb-[-10px] block text-4xl font-light tracking-[-2px] text-white/40 sm:text-5xl md:mb-[-15px] md:text-[4rem]">
       TOP {{ movieIndex }}
     </span>
 
-    <h1 class="mb-[15px] text-[3.5rem] font-bold leading-tight drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] max-md:text-4xl">
+    <h1 class="mb-3 break-words text-3xl font-bold leading-tight drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] sm:text-4xl md:mb-[15px] md:text-[3.5rem]">
       {{ movie.title }}
     </h1>
 
-    <div class="mb-5 flex flex-wrap items-center gap-[15px] text-[0.95rem] text-[#ccc]">
+    <div class="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#ccc] sm:mb-5 sm:gap-[15px] sm:text-[0.95rem]">
       <div class="flex gap-0.5 text-lg text-[#FFD700]" aria-label="5 de 5 estrelas">
         <span v-for="star in 5" :key="star" aria-hidden="true">★</span>
       </div>
@@ -40,7 +40,7 @@ function showDetails() {
       </span>
     </div>
 
-    <p class="mb-[30px] max-w-[700px] text-base leading-relaxed text-[#ccc]">
+    <p class="mb-4 line-clamp-3 max-w-[700px] text-sm leading-relaxed text-[#ccc] sm:text-base md:mb-[30px] md:line-clamp-none">
       {{ movie.description }}
     </p>
 

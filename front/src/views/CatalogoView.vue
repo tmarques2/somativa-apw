@@ -65,7 +65,7 @@ onMounted(loadCatalog)
 </script>
 
 <template>
-  <main class="min-h-screen bg-[#0b0a0d] px-[2.5%] pb-12 pt-24 text-white">
+  <main class="min-h-screen bg-[#0b0a0d] px-3 pb-12 pt-32 text-white sm:px-[2.5%] md:pt-24">
     <div class="mx-auto w-full max-w-[1400px]">
       <BannerCarousel />
 

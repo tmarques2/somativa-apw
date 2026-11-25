@@ -34,7 +34,7 @@ onUnmounted(() => {
 
 <template>
   <section
-    class="relative mx-auto mb-[30px] h-[450px] w-full overflow-hidden rounded-[30px] bg-[#1a1a1a] max-sm:h-[280px] max-sm:rounded-2xl"
+    class="relative mx-auto mb-6 h-[240px] w-full overflow-hidden rounded-2xl bg-[#1a1a1a] sm:mb-[30px] sm:h-[360px] sm:rounded-[24px] md:h-[400px] lg:h-[450px] lg:rounded-[30px]"
     role="region"
     aria-label="Carrossel de filmes"
   >

@@ -9,6 +9,10 @@ import jokerPoster from '@/assets/images/joker-poster.jpg'
 import matrixPoster from '@/assets/images/poster_matrix.svg'
 import malevolaPoster from '@/assets/images/poster_malevola.jpg'
 import avengersPoster from '@/assets/images/poster-vingadores.jpg'
+import inceptionPoster from '@/assets/images/poster_origem.svg'
+import godfatherPoster from '@/assets/images/poster_chefao.jpg'
+import fightClubPoster from '@/assets/images/poster_clube_luta.jpg'
+import forrestGumpPoster from '@/assets/images/ForrestGumpPoster.jpg'
 
 const localPosters = {
   'poster-batman.jpg': batmanPoster,
@@ -19,6 +23,10 @@ const localPosters = {
   'poster-duna.jpg': dunePoster,
   'poster-vingadores.jpg': avengersPoster,
   'crepusculo-poster.jpg': crepusculoPoster,
+  'poster_origem.svg': inceptionPoster,
+  'poster_chefao.jpg': godfatherPoster,
+  'poster_clube_luta.jpg': fightClubPoster,
+  'ForrestGumpPoster.jpg': forrestGumpPoster,
 }
 
 const localBackdrops = {

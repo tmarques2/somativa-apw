@@ -21,7 +21,7 @@ const activeMovie = computed(() => props.movies[props.activeIndex])
 <template>
   <div
     v-if="activeMovie"
-    class="absolute bottom-[5%] left-[2.5%] z-20 flex w-[95%] items-end gap-[30px] max-md:flex-col max-md:items-start max-md:gap-4"
+    class="absolute bottom-[3%] left-4 z-20 flex w-[calc(100%-2rem)] flex-col items-start gap-4 md:bottom-[5%] md:left-[2.5%] md:w-[95%] md:flex-row md:items-end md:gap-[30px]"
   >
     <div class="min-w-0 flex-1">
       <MovieInfo
@@ -31,7 +31,7 @@ const activeMovie = computed(() => props.movies[props.activeIndex])
       />
     </div>
 
-    <div class="flex flex-1 justify-end max-md:w-full max-md:justify-start">
+    <div class="flex w-full justify-start md:w-auto md:flex-1 md:justify-end">
       <MovieSelector
         :movies="movies"
         :active-index="activeIndex"

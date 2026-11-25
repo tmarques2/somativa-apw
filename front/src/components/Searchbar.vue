@@ -126,7 +126,7 @@ function handleKeyDown(event) {
 </script>
 
 <template>
-  <div class="relative w-[90%]">
+  <div class="relative w-full">
     <form
       class="flex w-full items-center rounded-full border-2 border-transparent bg-white/[0.15] px-2.5 py-2 transition focus-within:border-[#e50914] focus-within:bg-white/20"
       role="search"

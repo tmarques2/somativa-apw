@@ -6,7 +6,7 @@
         <div class="absolute inset-0 bg-gradient-to-t from-[#08080b]/50 via-transparent to-[#08080b]/20"></div>
         <div class="absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-red-700/20 blur-[100px]"></div>
 
-        <section class="relative mx-auto grid w-full max-w-6xl grid-cols-2 items-center gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <section class="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-8 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <article class="mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#111115]/85 p-7 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-10">
                 <p class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#ff555d]">Sua próxima sessão começa aqui</p>
                 <h1 class="text-3xl font-bold tracking-tight">Crie sua conta</h1>

@@ -39,7 +39,7 @@ onUnmounted(() => {
     <LoadingScreen v-if="isLoading" />
 
     <template v-else>
-      <section class="relative h-screen w-full overflow-hidden">
+      <section class="relative h-[100svh] min-h-[680px] w-full overflow-hidden sm:min-h-[720px] md:h-screen md:min-h-[600px]">
         <MovieBackground
           :movies="heroMovies"
           :active-index="activeIndex"

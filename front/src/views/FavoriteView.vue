@@ -41,7 +41,7 @@ onMounted(loadMovies)
 </script>
 
 <template>
-  <main class="min-h-screen bg-[#0b0a0d] px-[5%] pb-16 pt-28 text-white">
+  <main class="min-h-screen bg-[#0b0a0d] px-4 pb-16 pt-32 text-white sm:px-[5%] md:pt-28">
     <section class="mx-auto w-full max-w-[1400px]">
       <header class="mb-8">
         <p class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#ff555d]">Minha coleção</p>

@@ -23,15 +23,7 @@ function goToNext() {
 
 <template>
   <div class="flex flex-col items-end max-md:w-full max-md:items-start">
-    <div class="flex h-[210px] w-[390px] max-w-full items-center overflow-hidden">
-      <div
-        class="flex w-max items-center gap-[15px] transition-transform duration-[400ms] ease-in-out"
-        :class="{
-          'translate-x-[135px]': activeIndex === 0,
-          'translate-x-0': activeIndex === 1,
-          '-translate-x-[135px]': activeIndex === 2,
-        }"
-      >
+    <div class="flex h-[130px] w-full items-center justify-center gap-2 overflow-hidden sm:h-[170px] sm:gap-3 md:h-[210px] md:gap-[15px]">
         <RouterLink
           v-for="(movie, index) in movies"
           :key="movie.id"
@@ -44,16 +36,15 @@ function goToNext() {
           <img
             :src="movie.posterUrl"
             :alt="movie.title"
-            class="h-[180px] w-[120px] cursor-pointer object-cover opacity-80 brightness-[0.4] transition-all duration-[400ms] ease-in-out"
+            class="h-[105px] w-[70px] cursor-pointer object-cover opacity-80 brightness-[0.4] transition-all duration-[400ms] ease-in-out sm:h-[145px] sm:w-[96px] md:h-[180px] md:w-[120px]"
             :class="activeIndex === index
-              ? 'scale-[1.15] opacity-100 brightness-100'
-              : 'scale-[0.9] hover:scale-100 hover:brightness-80'"
+              ? 'scale-105 opacity-100 brightness-100'
+              : 'scale-90 hover:scale-100 hover:brightness-80'"
           />
         </RouterLink>
-      </div>
     </div>
 
-    <div class="mt-5 flex gap-[15px]">
+    <div class="mt-3 flex gap-3 sm:mt-5 sm:gap-[15px]">
       <button
         class="flex size-10 items-center justify-center rounded-full border border-white/40 bg-black/50 transition hover:border-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         type="button"
