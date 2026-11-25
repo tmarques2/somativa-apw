@@ -17,6 +17,10 @@ const props = defineProps({
     type: String,
     default: 'OK',
   },
+  cancelText: {
+    type: String,
+    default: 'Cancelar',
+  },
   confirmClass: {
     type: String,
     default: 'primary',
@@ -73,7 +77,7 @@ const confirmStyles = {
             type="button"
             @click="emit('close')"
           >
-            Cancelar
+            {{ props.cancelText }}
           </button>
           <button
             class="rounded-md px-5 py-2.5 font-semibold transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50"

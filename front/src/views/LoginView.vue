@@ -51,6 +51,9 @@
                     </div>
 
                     <p v-if="erro" class="text-sm text-orange-400" role="alert">{{ erro }}</p>
+                    <p v-if="sessionMessage" class="text-sm text-amber-300" role="status">
+                        {{ sessionMessage }}
+                    </p>
 
                     <button
                         class="mt-2 w-full rounded-xl bg-gradient-to-r from-[#e50914] to-[#b20710] px-5 py-3.5 font-bold text-white shadow-lg shadow-red-950/40 transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-red-500/30"
@@ -69,7 +72,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import backgroundImage from '@/assets/images/fundo-login.png'
 
@@ -81,6 +84,17 @@ const route = useRoute()
 const username = ref('')
 const senha = ref('')
 const erro = ref('')
+const sessionMessage = computed(() => {
+    if (route.query.sessionExpired === '1') {
+        return 'Sua sessão expirou. Faça login novamente para continuar.'
+    }
+
+    if (route.query.relogin === '1') {
+        return 'Faça login novamente para renovar sua sessão.'
+    }
+
+    return ''
+})
 
 async function entrar() {
 

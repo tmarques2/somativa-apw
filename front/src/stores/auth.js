@@ -29,10 +29,9 @@ export function clearAccessToken() {
   localStorage.removeItem(USERNAME_KEY)
 }
 
-// função pra verificar se o usuário está autenticado
-export function isAuthenticated() {
+export function getAccessTokenExpiration() {
   const token = getAccessToken()
-  if (!token) return false
+  if (!token) return null
 
   try {
     const payload = token.split('.')[1]
@@ -42,14 +41,26 @@ export function isAuthenticated() {
     const decoded = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='))
     const { exp } = JSON.parse(decoded)
 
-    if (typeof exp !== 'number' || exp * 1000 <= Date.now()) {
-      clearAccessToken()
-      return false
+    if (typeof exp !== 'number') {
+      throw new Error('Token sem data de expiração válida.')
     }
 
-    return true
+    return exp * 1000
   } catch {
+    clearAccessToken()
+    return null
+  }
+}
+
+// função pra verificar se o usuário está autenticado
+export function isAuthenticated() {
+  const expiresAt = getAccessTokenExpiration()
+  if (!expiresAt) return false
+
+  if (expiresAt <= Date.now()) {
     clearAccessToken()
     return false
   }
+
+  return true
 }
