@@ -36,3 +36,24 @@ npm run dev
 ```sh
 npm run build
 ```
+
+### Unit Tests
+
+Run the frontend unit tests once:
+
+```sh
+npm test
+```
+
+Run them in watch mode while developing:
+
+```sh
+npm run test:watch
+```
+
+Run the backend unit tests from the project root:
+
+```powershell
+cd back
+.\venv\Scripts\python.exe manage.py test filmes
+```
