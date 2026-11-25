@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import FavoriteButton from '@/components/FavoriteButton.vue'
 import LoadingScreen from '@/components/LoadingScreen.vue'
 import api from '@/services/api'
 import { resolveMovieBackdrop, resolveMovieImage } from '@/utils/movieImage'
@@ -123,15 +124,21 @@ watch(movieId, loadMovie, { immediate: true })
             {{ movie.sinopse || 'Sinopse não disponível.' }}
           </p>
 
-          <RouterLink
-            class="mt-8 inline-flex min-h-12 items-center gap-3 rounded-md bg-white px-6 py-3 font-bold text-[#141414] transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            :to="{ name: 'catalogo' }"
-          >
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            Voltar ao catálogo
-          </RouterLink>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <RouterLink
+              class="inline-flex min-h-12 items-center gap-3 rounded-md bg-white px-6 py-3 font-bold text-[#141414] transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              :to="{ name: 'catalogo' }"
+            >
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Voltar ao catálogo
+            </RouterLink>
+            <FavoriteButton
+              :movie-id="movie.id ?? movie.id_filme"
+              :movie-title="movie.titulo"
+            />
+          </div>
         </div>
 
         <div class="hidden justify-self-end lg:block">
