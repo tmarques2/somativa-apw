@@ -1,13 +1,11 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import batmanBanner from '@/assets/images/banner-batman.jpg'
-import malevolaBanner from '@/assets/images/banner_malevola.jpg'
-import matrixBanner from '@/assets/images/matrix.jpg'
 
 const banners = [
-  { id: 1, imageUrl: batmanBanner, title: 'Batman: O Cavaleiro das Trevas' },
-  { id: 2, imageUrl: malevolaBanner, title: 'Malévola' },
-  { id: 3, imageUrl: matrixBanner, title: 'The Matrix' },
+  { id: 1, imageUrl: 'https://i.pinimg.com/1200x/51/a7/1c/51a71c289b66efbd4bbd4abc96bd23f2.jpg', title: 'Banner 1' },
+  { id: 2, imageUrl: 'https://i.pinimg.com/736x/71/e3/d8/71e3d8e53ea730c06b9424341f362bfd.jpg', title: 'Banner 2' },
+  { id: 3, imageUrl: 'https://i.pinimg.com/736x/9b/c3/d1/9bc3d1c1cd018be19f265d1bc9ef28e9.jpg', title: 'Banner 3' },
+  { id: 4, imageUrl: 'https://i.pinimg.com/736x/3d/c3/d2/3dc3d26d02d666ab5b664c8d039f4b2f.jpg', title: 'Banner 4' },
 ]
 
 const currentIndex = ref(0)
@@ -42,10 +40,7 @@ onUnmounted(() => {
   >
     <div
       class="flex h-full w-full transition-transform duration-500 ease-in-out"
-      :class="{
-        '-translate-x-full': currentIndex === 1,
-        '-translate-x-[200%]': currentIndex === 2,
-      }"
+      :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
     >
       <div
         v-for="banner in banners"
