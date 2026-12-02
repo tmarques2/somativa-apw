@@ -10,13 +10,16 @@ void main() {
     final client = MockClient((request) async {
       expect(request.method, 'POST');
       expect(request.url.path, '/api/token/');
-      expect(
-        jsonDecode(request.body),
-        {'username': 'cinefilo', 'password': 'senha-segura'},
-      );
+      expect(jsonDecode(request.body), {
+        'username': 'cinefilo',
+        'password': 'senha-segura',
+      });
 
       return http.Response(
-        jsonEncode({'access': 'jwt-access-token', 'refresh': 'jwt-refresh-token'}),
+        jsonEncode({
+          'access': 'jwt-access-token',
+          'refresh': 'jwt-refresh-token',
+        }),
         200,
         headers: {'content-type': 'application/json'},
       );
@@ -51,6 +54,33 @@ void main() {
           AuthFailure.invalidCredentials,
         ),
       ),
+    );
+
+    service.close();
+  });
+
+  test('posts registration fields to the required endpoint', () async {
+    final service = AuthService(
+      client: MockClient((request) async {
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/usuarios/cadastro/');
+        expect(jsonDecode(request.body), {
+          'username': 'cinefilo_novo',
+          'email': 'cinefilo@example.com',
+          'password': 'N0va-senha-segura!2026',
+        });
+        return http.Response('{"id":1}', 201);
+      }),
+      baseUrl: 'http://example.test/api/',
+    );
+
+    await expectLater(
+      service.register(
+        username: 'cinefilo_novo',
+        email: 'cinefilo@example.com',
+        password: 'N0va-senha-segura!2026',
+      ),
+      completes,
     );
 
     service.close();

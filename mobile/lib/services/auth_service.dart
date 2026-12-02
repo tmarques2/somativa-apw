@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
 enum AuthFailure {
   invalidCredentials,
+  registrationRejected,
   connection,
   invalidResponse,
 }
@@ -18,11 +18,9 @@ class AuthException implements Exception {
 }
 
 class AuthService {
-  AuthService({
-    http.Client? client,
-    String? baseUrl,
-  })  : _client = client ?? http.Client(),
-        _baseUrl = _normalizeBaseUrl(baseUrl ?? _defaultBaseUrl);
+  AuthService({http.Client? client, String? baseUrl})
+    : _client = client ?? http.Client(),
+      _baseUrl = _normalizeBaseUrl(baseUrl ?? _defaultBaseUrl);
 
   final http.Client _client;
   final String _baseUrl;
@@ -33,9 +31,7 @@ class AuthService {
       return configuredBaseUrl;
     }
 
-    return kIsWeb
-        ? 'http://localhost:8000/api/'
-        : 'http://10.0.2.2:8000/api/';
+    return 'https://backend-somativa-apw-production.up.railway.app/api/';
   }
 
   static String _normalizeBaseUrl(String baseUrl) {
@@ -53,10 +49,7 @@ class AuthService {
           .post(
             Uri.parse('${_baseUrl}token/'),
             headers: const {'Content-Type': 'application/json'},
-            body: jsonEncode({
-              'username': username,
-              'password': password,
-            }),
+            body: jsonEncode({'username': username, 'password': password}),
           )
           .timeout(const Duration(seconds: 15));
     } on TimeoutException {
@@ -92,6 +85,41 @@ class AuthService {
     }
 
     return accessToken;
+  }
+
+  Future<void> register({
+    required String username,
+    required String email,
+    required String password,
+  }) async {
+    late final http.Response response;
+
+    try {
+      response = await _client
+          .post(
+            Uri.parse('${_baseUrl}usuarios/cadastro/'),
+            headers: const {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'username': username,
+              'email': email,
+              'password': password,
+            }),
+          )
+          .timeout(const Duration(seconds: 15));
+    } on TimeoutException {
+      throw const AuthException(AuthFailure.connection);
+    } on SocketException {
+      throw const AuthException(AuthFailure.connection);
+    } on http.ClientException {
+      throw const AuthException(AuthFailure.connection);
+    }
+
+    if (response.statusCode == 400 || response.statusCode == 409) {
+      throw const AuthException(AuthFailure.registrationRejected);
+    }
+    if (response.statusCode != 201) {
+      throw const AuthException(AuthFailure.connection);
+    }
   }
 
   void close() {

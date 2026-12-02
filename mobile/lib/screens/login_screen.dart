@@ -1,25 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../services/auth_service.dart';
+import '../services/session_storage.dart';
+import 'registration_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({required this.onAuthenticated, super.key});
+
+  final ValueChanged<String> onAuthenticated;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  static const _accessTokenKey = 'access_token';
-  static const _secureStorage = FlutterSecureStorage();
   static const _accentRed = Color(0xFFE50914);
 
   final _formKey = GlobalKey<FormState>();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _authService = AuthService();
+  final _sessionStorage = SessionStorage();
 
   bool _isSubmitting = false;
   bool _isPasswordVisible = false;
@@ -48,15 +50,13 @@ class _LoginScreenState extends State<LoginScreen> {
         username: _usernameController.text.trim(),
         password: _passwordController.text,
       );
-      await _secureStorage.write(key: _accessTokenKey, value: accessToken);
+      await _sessionStorage.saveAccessToken(accessToken);
 
       if (!mounted) {
         return;
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login realizado com sucesso.')),
-      );
+      widget.onAuthenticated(accessToken);
     } on AuthException catch (exception) {
       if (!mounted) {
         return;
@@ -65,6 +65,8 @@ class _LoginScreenState extends State<LoginScreen> {
       setState(() {
         _errorMessage = switch (exception.failure) {
           AuthFailure.invalidCredentials => 'Usuário ou senha incorretos.',
+          AuthFailure.registrationRejected =>
+            'Não foi possível fazer login. Confira seus dados.',
           AuthFailure.connection => 'Não foi possível conectar à API. Confira o servidor e o endereço configurado.',
           AuthFailure.invalidResponse =>
             'A API retornou uma resposta de login inválida.',
@@ -206,10 +208,15 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 24),
             _buildSubmitButton(),
             const SizedBox(height: 22),
-            const Text(
-              'Ainda não tem uma conta? O cadastro será a próxima etapa.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFFAAAAAF), fontSize: 13),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const RegistrationScreen(),
+                  ),
+                );
+              },
+              child: const Text('Ainda não tem uma conta? Cadastre-se'),
             ),
           ],
         ),
