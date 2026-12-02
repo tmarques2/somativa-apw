@@ -1,5 +1,24 @@
 import { expect, test } from '@playwright/test'
 
+test('keeps registration within common viewports without vertical scrolling', async ({ page }) => {
+  for (const viewport of [
+    { width: 390, height: 667 },
+    { width: 1024, height: 600 },
+    { width: 1280, height: 600 },
+    { width: 1280, height: 720 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/cadastro')
+
+    await expect(page.getByRole('heading', { name: 'Crie sua conta' })).toBeVisible()
+    const pageSize = await page.evaluate(() => ({
+      scrollHeight: document.scrollingElement.scrollHeight,
+      clientHeight: document.scrollingElement.clientHeight,
+    }))
+    expect(pageSize.scrollHeight).toBeLessThanOrEqual(pageSize.clientHeight)
+  }
+})
+
 test('registers, signs in, loads the catalog, and saves an account favorite', async ({ page }) => {
   const favorites = []
   let nextFavoriteId = 1
@@ -78,11 +97,27 @@ test('registers, signs in, loads the catalog, and saves an account favorite', as
   await page.getByRole('button', { name: 'Criar conta' }).click()
 
   await expect(page).toHaveURL(/\/login$/)
+  const passwordInput = page.locator('#senha')
+  await expect(passwordInput).toHaveAttribute('type', 'password')
+  await page.getByRole('button', { name: 'Mostrar senha' }).click()
+  await expect(passwordInput).toHaveAttribute('type', 'text')
+  await page.getByRole('button', { name: 'Ocultar senha' }).click()
+  await expect(passwordInput).toHaveAttribute('type', 'password')
   await page.getByLabel('Usuário').fill('cinefilo')
-  await page.getByLabel('Senha').fill('N0va-senha-segura!2026')
+  await page.locator('#senha').fill('N0va-senha-segura!2026')
   await page.getByRole('button', { name: 'Entrar' }).click()
 
   await expect(page).toHaveURL('/')
+  const featuredHeading = page.getByRole('heading', { name: 'Destaques' })
+  await expect(featuredHeading).toBeVisible()
+  const featuredRow = featuredHeading.locator('xpath=following-sibling::div')
+  await expect(featuredRow).toHaveCSS('overflow-x', 'auto')
+  expect(
+    await featuredRow.evaluate((element) =>
+      getComputedStyle(element, '::-webkit-scrollbar').display,
+    ),
+  ).toBe('none')
+
   await page.goto('/catalogo')
   await expect(page.getByRole('heading', { name: 'Interestelar' })).toBeVisible()
   const movieCard = page.locator('article').filter({

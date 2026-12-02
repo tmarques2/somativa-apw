@@ -17,7 +17,7 @@ defineProps({
       {{ title }}
     </h2>
 
-    <div class="flex gap-4 overflow-x-auto overflow-y-hidden pb-5 sm:gap-8 lg:gap-12 2xl:justify-center">
+    <div class="flex gap-4 overflow-x-auto overflow-y-hidden pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-8 lg:gap-12 2xl:justify-center">
       <RouterLink
         v-for="movie in movies"
         :key="movie.id"

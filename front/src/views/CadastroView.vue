@@ -6,50 +6,50 @@
         <div class="absolute inset-0 bg-gradient-to-t from-[#08080b]/50 via-transparent to-[#08080b]/20"></div>
         <div class="absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-red-700/20 blur-[100px]"></div>
 
-        <section class="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-8 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <article class="mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#111115]/85 p-7 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-10">
+        <section class="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-0 px-4 py-2 sm:gap-8 sm:px-8 sm:py-3 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-4">
+            <article class="mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#111115]/85 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-5 lg:p-6">
                 <p class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#ff555d]">Sua próxima sessão começa aqui</p>
                 <h1 class="text-3xl font-bold tracking-tight">Crie sua conta</h1>
-                <p class="mt-2 text-sm text-neutral-400">Cadastre-se para explorar nosso catálogo.</p>
+                <p class="mt-1.5 text-sm text-neutral-400 sm:mt-2">Cadastre-se para explorar nosso catálogo.</p>
 
-                <form class="mt-8 flex flex-col gap-5" @submit.prevent="cadastrar">
+                <form class="mt-4 flex flex-col gap-2 sm:mt-5 sm:gap-3" @submit.prevent="cadastrar">
                     <div class="flex flex-col">
-                        <label for="username" class="mb-2 text-sm font-medium text-neutral-300">Usuário</label>
+                        <label for="username" class="mb-1 text-sm font-medium text-neutral-300 sm:mb-1.5">Usuário</label>
                         <input id="username" v-model="username"
-                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15"
+                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15 sm:py-3"
                             type="text" placeholder="Digite seu usuário" autocomplete="username" required />
                     </div>
 
                     <div class="flex flex-col">
-                        <label for="email" class="mb-2 text-sm font-medium text-neutral-300">Email</label>
+                        <label for="email" class="mb-1 text-sm font-medium text-neutral-300 sm:mb-1.5">Email</label>
                         <input id="email" v-model="email"
-                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15"
+                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15 sm:py-3"
                             type="email" placeholder="Digite seu email" autocomplete="email" required />
                     </div>
 
                     <div class="flex flex-col">
-                        <label for="password" class="mb-2 text-sm font-medium text-neutral-300">Senha</label>
+                        <label for="password" class="mb-1 text-sm font-medium text-neutral-300 sm:mb-1.5">Senha</label>
                         <input id="password" v-model="password"
-                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15"
+                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15 sm:py-3"
                             type="password" placeholder="Digite sua senha" autocomplete="new-password" required />
                     </div>
 
                     <p v-if="erro" class="text-sm text-orange-400" role="alert">{{ erro }}</p>
 
                     <button
-                        class="mt-2 w-full rounded-xl bg-gradient-to-r from-[#e50914] to-[#b20710] px-5 py-3.5 font-bold text-white shadow-lg shadow-red-950/40 transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-red-500/30"
+                        class="mt-1 w-full rounded-xl bg-gradient-to-r from-[#e50914] to-[#b20710] px-5 py-2.5 font-bold text-white shadow-lg shadow-red-950/40 transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-red-500/30 sm:mt-1 sm:py-3"
                         type="submit">
                         Criar conta
                     </button>
                 </form>
 
-                <p class="mt-7 text-center text-sm text-neutral-400">
+                <p class="mt-4 text-center text-sm text-neutral-400 sm:mt-5">
                     Já possui conta?
                     <router-link class="font-semibold text-red-400 transition hover:text-red-300" to="/login">Fazer login</router-link>
                 </p>
             </article>
 
-            <div>
+            <div class="hidden lg:block">
                 <div class="mb-10 text-3xl font-black tracking-[0.12em]" aria-label="THAIFLIX">
                     <span class="text-white">THAI</span><span class="text-[#e50914]">FLIX</span>
                 </div>

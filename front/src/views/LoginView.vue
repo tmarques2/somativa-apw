@@ -45,9 +45,28 @@
 
                     <div class="flex flex-col">
                         <label for="senha" class="mb-2 text-sm font-medium text-neutral-300">Senha</label>
-                        <input id="senha" v-model="senha"
-                            class="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15"
-                            type="password" placeholder="Digite sua senha" autocomplete="current-password" />
+                        <div class="relative">
+                            <input id="senha" v-model="senha"
+                                class="w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 pr-12 text-white placeholder:text-neutral-500 transition focus:border-red-500 focus:bg-white/[0.09] focus:outline-none focus:ring-4 focus:ring-red-600/15"
+                                :type="mostrarSenha ? 'text' : 'password'" placeholder="Digite sua senha"
+                                autocomplete="current-password" />
+                            <button
+                                class="absolute inset-y-0 right-0 flex items-center px-4 text-neutral-400 transition hover:text-white focus:outline-none focus-visible:text-white"
+                                type="button" :aria-label="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'"
+                                :aria-pressed="mostrarSenha" @click="mostrarSenha = !mostrarSenha">
+                                <svg v-if="mostrarSenha" aria-hidden="true" class="h-5 w-5" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10.7 10.7 0 0112 5c5.5 0 9 7 9 7a15.7 15.7 0 01-3 3.8M6.2 6.2C3.9 7.8 3 12 3 12s3.5 7 9 7c1.4 0 2.6-.4 3.7-1" />
+                                </svg>
+                                <svg v-else aria-hidden="true" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z" />
+                                    <circle cx="12" cy="12" r="2.5" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <p v-if="erro" class="text-sm text-orange-400" role="alert">{{ erro }}</p>
@@ -83,6 +102,7 @@ const router = useRouter()
 const route = useRoute()
 const username = ref('')
 const senha = ref('')
+const mostrarSenha = ref(false)
 const erro = ref('')
 const sessionMessage = computed(() => {
     if (route.query.sessionExpired === '1') {
