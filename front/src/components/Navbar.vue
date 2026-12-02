@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import Searchbar from '@/components/Searchbar.vue'
 import logoImage from '@/assets/images/logo.png'
 import { clearAccessToken, getUsername, isAuthenticated } from '@/stores/auth'
+import { clearFavorites } from '@/stores/favorites'
 
 const router = useRouter()
 const isScrolled = ref(false)
@@ -16,6 +17,7 @@ function updateScrollState() {
 
 function logout() {
   clearAccessToken()
+  clearFavorites()
   authenticated.value = false
   username.value = ''
   router.replace({ name: 'Login' })

@@ -5,16 +5,19 @@ import Footer from '@/components/Footer.vue'
 import Modal from '@/components/Modal.vue'
 import Navbar from '@/components/Navbar.vue'
 import { clearAccessToken, getAccessTokenExpiration } from '@/stores/auth'
+import { clearFavorites, loadFavorites } from '@/stores/favorites'
 
 const SESSION_WARNING_MS = 5 * 60 * 1000
 const route = useRoute()
 const router = useRouter()
 const isSessionWarningOpen = ref(false)
+const favoritesError = ref('')
 let warningTimer
 let expirationTimer
 
 function redirectToLogin(reason) {
   clearAccessToken()
+  clearFavorites()
   isSessionWarningOpen.value = false
   router.replace({
     name: 'Login',
@@ -52,7 +55,20 @@ function requestLoginAgain() {
   redirectToLogin('relogin')
 }
 
-onMounted(checkSessionExpiration)
+async function loadAccountFavorites() {
+  favoritesError.value = ''
+  try {
+    await loadFavorites()
+  } catch (error) {
+    console.error('Não foi possível carregar os favoritos da conta:', error)
+    favoritesError.value = 'Não foi possível carregar seus favoritos. Tente novamente.'
+  }
+}
+
+onMounted(() => {
+  checkSessionExpiration()
+  loadAccountFavorites()
+})
 
 onUnmounted(() => {
   window.clearTimeout(warningTimer)
@@ -63,6 +79,16 @@ onUnmounted(() => {
 <template>
   <div class="flex min-h-screen flex-col bg-[#0b0a0d]">
     <Navbar />
+    <div
+      v-if="favoritesError"
+      class="fixed left-1/2 top-28 z-[1100] flex -translate-x-1/2 items-center gap-3 rounded-xl border border-red-400/30 bg-[#2c1215] px-4 py-3 text-sm text-red-100 shadow-xl"
+      role="alert"
+    >
+      <span>{{ favoritesError }}</span>
+      <button class="font-bold underline" type="button" @click="loadAccountFavorites">
+        Tentar novamente
+      </button>
+    </div>
     <main class="w-full flex-1">
       <RouterView />
     </main>

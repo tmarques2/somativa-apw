@@ -1,47 +1,69 @@
 import { ref } from 'vue'
+import api from '@/services/api'
 
-const FAVORITES_KEY = 'thaiflix-favorites'
-
-function readFavoriteIds() {
-  try {
-    const storedIds = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]')
-
-    if (!Array.isArray(storedIds)) {
-      throw new TypeError('A lista de favoritos salva não é válida.')
-    }
-
-    return storedIds
-      .filter((id) => typeof id === 'string' || typeof id === 'number')
-      .map(String)
-  } catch (error) {
-    console.error('Não foi possível carregar os favoritos salvos:', error)
-    return []
-  }
-}
-
-const favoriteIds = ref(readFavoriteIds())
-
-function saveFavoriteIds(ids) {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids))
-}
+const favoriteIds = ref([])
+const favoriteRecords = ref({})
+let favoritesRevision = 0
 
 export function isFavorite(movieId) {
   return movieId !== undefined && movieId !== null
     && favoriteIds.value.includes(String(movieId))
 }
 
-export function toggleFavorite(movieId) {
+export async function loadFavorites() {
+  const revision = favoritesRevision
+  const { data } = await api.get('favoritos/')
+  if (!Array.isArray(data)) {
+    throw new TypeError('A API retornou uma lista de favoritos inválida.')
+  }
+
+  const records = {}
+  for (const favorite of data) {
+    if (favorite.id === undefined || favorite.filme === undefined) {
+      throw new TypeError('A API retornou um favorito sem identificadores.')
+    }
+    records[String(favorite.filme)] = favorite.id
+  }
+
+  if (revision !== favoritesRevision) return
+  favoriteRecords.value = records
+  favoriteIds.value = Object.keys(records)
+}
+
+export async function toggleFavorite(movieId) {
   if (movieId === undefined || movieId === null) {
     throw new TypeError('Não é possível favoritar um filme sem identificador.')
   }
 
   const normalizedId = String(movieId)
-  const updatedIds = isFavorite(normalizedId)
-    ? favoriteIds.value.filter((id) => id !== normalizedId)
-    : [...favoriteIds.value, normalizedId]
+  const favoriteRecordId = favoriteRecords.value[normalizedId]
+  if (favoriteRecordId !== undefined) {
+    await api.delete(`favoritos/${favoriteRecordId}/`)
+    favoritesRevision += 1
+    const records = { ...favoriteRecords.value }
+    delete records[normalizedId]
+    favoriteRecords.value = records
+    favoriteIds.value = favoriteIds.value.filter((id) => id !== normalizedId)
+    return
+  }
 
-  saveFavoriteIds(updatedIds)
-  favoriteIds.value = updatedIds
+  const { data } = await api.post('favoritos/', { filme: movieId })
+  if (data.filme === undefined || data.id === undefined) {
+    throw new TypeError('A API retornou um favorito inválido.')
+  }
+
+  favoritesRevision += 1
+  favoriteRecords.value = {
+    ...favoriteRecords.value,
+    [String(data.filme)]: data.id,
+  }
+  favoriteIds.value = Object.keys(favoriteRecords.value)
+}
+
+export function clearFavorites() {
+  favoritesRevision += 1
+  favoriteRecords.value = {}
+  favoriteIds.value = []
 }
 
 export function useFavorites() {

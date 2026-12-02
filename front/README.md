@@ -22,7 +22,7 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 ## Project Setup
 
 ```sh
-npm install
+npm ci
 ```
 
 ### Compile and Hot-Reload for Development
@@ -51,9 +51,22 @@ Run them in watch mode while developing:
 npm run test:watch
 ```
 
-Run the backend unit tests from the project root:
+The frontend uses `https://backend-somativa-apw-production.up.railway.app/api/` by default. Override it with `VITE_API_BASE_URL` when using a local or alternate backend.
+
+### End-to-end Tests
+
+Install the Playwright browser once and run the account/catalog/favorites flow:
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+### Backend Unit Tests
+
+Run the backend tests from this folder:
 
 ```powershell
-cd back
+cd ..\backend-somativa-apw
 .\venv\Scripts\python.exe manage.py test filmes
 ```

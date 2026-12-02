@@ -85,7 +85,7 @@ async function cadastrar() {
     erro.value = ''
 
     try {
-        await api.post('usuarios/cadastrar/', {
+        await api.post('usuarios/cadastro/', {
             username: username.value,
             email: email.value,
             password: password.value,

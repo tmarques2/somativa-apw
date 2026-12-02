@@ -17,11 +17,12 @@ defineProps({
       :key="movie.id ?? movie.id_filme"
       class="relative flex min-w-0 flex-col overflow-hidden rounded-lg bg-[#2c2c2c] transition duration-300 sm:hover:scale-105 sm:hover:shadow-[0_8px_25px_rgba(255,0,0,0.3)]"
     >
-      <FavoriteButton
-        class="absolute right-3 top-3 z-10"
-        :movie-id="movie.id ?? movie.id_filme"
-        :movie-title="movie.titulo || movie.title"
-      />
+      <div class="absolute right-3 top-3 z-10">
+        <FavoriteButton
+          :movie-id="movie.id ?? movie.id_filme"
+          :movie-title="movie.titulo || movie.title"
+        />
+      </div>
       <RouterLink
         :to="{ name: 'detalhes', query: { id: movie.id ?? movie.id_filme } }"
         class="flex h-full flex-col text-inherit no-underline"
